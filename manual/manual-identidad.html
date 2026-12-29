@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Affair Market — Manual de Identidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#1F3A2E;
+  --oliva:#4A5D3A;
+  --crema:#F4EFE4;
+  --terracota:#B85C38;
+  --cobre:#A97142;
+  --carbon:#1A1815;
+  --linea:rgba(26,24,21,.18);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Inter",-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--sans);color:var(--carbon);background:#8c8c8c}
+
+.page{
+  width:210mm;height:297mm;
+  background:var(--crema);
+  padding:18mm 16mm 12mm;
+  position:relative;overflow:hidden;
+  page-break-after:always;
+  display:flex;flex-direction:column;
+  margin:0 auto;
+}
+.page:last-child{page-break-after:auto}
+
+/* ---------- tipografía base ---------- */
+h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance;line-height:1.05}
+.eyebrow{
+  font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;color:var(--cobre);
+}
+p,li{font-size:8.6pt;line-height:1.55}
+.muted{color:rgba(26,24,21,.62)}
+
+/* ---------- PORTADA ---------- */
+.cover{background:var(--verde);color:var(--crema);padding:0;justify-content:space-between}
+.cover-inner{padding:22mm 16mm 14mm;display:flex;flex-direction:column;height:100%;justify-content:space-between}
+.cover .eyebrow{color:rgba(244,239,228,.55)}
+.cover h1{font-size:44pt;color:var(--crema);letter-spacing:-.02em;margin-top:6mm}
+.cover h1 em{font-style:normal;color:var(--cobre)}
+.cover-mark{width:46mm;margin-bottom:14mm}
+.cover-meta{display:flex;gap:14mm;border-top:1px solid rgba(244,239,228,.22);padding-top:6mm}
+.cover-meta div{font-size:7.5pt;line-height:1.5;color:rgba(244,239,228,.7)}
+.cover-meta strong{display:block;color:var(--crema);font-weight:500;letter-spacing:.04em}
+.grain{position:absolute;inset:0;opacity:.5;pointer-events:none}
+
+/* ---------- encabezado de página interior ---------- */
+.phead{
+  display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1.5px solid var(--verde);padding-bottom:3mm;margin-bottom:6mm;
+}
+.phead h2{font-size:19pt;letter-spacing:-.01em}
+.pnum{font-family:var(--serif);font-size:26pt;color:var(--cobre);line-height:1;font-variant-numeric:tabular-nums}
+
+.block{margin-bottom:5mm}
+.block-title{
+  font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  color:var(--verde);border-bottom:1px solid var(--linea);padding-bottom:1.5mm;margin-bottom:3.5mm;
+}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+
+/* ---------- rutas de logo ---------- */
+.rutas{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.ruta{border:1px solid var(--linea);padding:5mm 4mm;background:#fff;display:flex;flex-direction:column;gap:3mm}
+.ruta.sel{border:1.5px solid var(--verde);background:var(--verde);color:var(--crema)}
+.ruta.sel .ruta-label{color:var(--cobre)}
+.ruta.sel p{color:rgba(244,239,228,.8)}
+.ruta-art{height:22mm;display:flex;align-items:center;justify-content:center}
+.ruta-label{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--cobre)}
+.ruta p{font-size:7.4pt;line-height:1.45}
+
+/* ---------- variantes ---------- */
+.variantes{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.vcell{border:1px solid var(--linea);height:24mm;display:flex;align-items:center;justify-content:center;padding:3mm}
+.vcell.dark{background:var(--verde);border-color:var(--verde)}
+.vcell.terra{background:var(--terracota);border-color:var(--terracota)}
+.vcap{font-size:6.5pt;letter-spacing:.08em;text-transform:uppercase;color:rgba(26,24,21,.55);margin-top:1.5mm;text-align:center}
+
+/* ---------- prohibidos ---------- */
+.prohibidos{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.prohib{border:1px solid var(--linea);height:20mm;display:flex;align-items:center;justify-content:center;position:relative;background:#fff;overflow:hidden}
+.prohib::after{
+  content:"";position:absolute;left:-10%;right:-10%;top:50%;height:1.2px;
+  background:var(--terracota);transform:rotate(-18deg);
+}
+
+/* ---------- color ---------- */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.sw{border:1px solid var(--linea)}
+.sw-chip{height:11mm}
+.sw-body{padding:2mm 3mm;background:#fff}
+.sw-name{font-size:7.2pt;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.sw-vals{font-size:6.6pt;line-height:1.45;color:rgba(26,24,21,.6);font-variant-numeric:tabular-nums;margin-top:1mm}
+.sw-use{font-size:6.8pt;color:var(--cobre);margin-top:1.5mm;font-weight:500}
+
+.prop{display:flex;height:7mm;border:1px solid var(--linea);overflow:hidden}
+.prop div{display:flex;align-items:center;justify-content:center;font-size:6.6pt;font-weight:600;letter-spacing:.06em}
+
+/* ---------- tipografía specimen ---------- */
+.spec{border:1px solid var(--linea);padding:3mm;background:#fff}
+.spec-name{font-size:7.2pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--cobre)}
+.spec-sample{font-family:var(--serif);font-size:18pt;line-height:1;margin:1.6mm 0;letter-spacing:-.02em}
+.spec-sample.sans{font-family:var(--sans);font-size:15pt;font-weight:400;letter-spacing:-.01em}
+.spec-set{font-size:7pt;color:rgba(26,24,21,.6);line-height:1.45}
+
+.escala{width:100%;border-collapse:collapse}
+.escala th{
+  text-align:left;font-size:6.6pt;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(26,24,21,.5);font-weight:600;padding:0 0 1.5mm;border-bottom:1px solid var(--linea);
+}
+.escala td{font-size:7.2pt;padding:0.8mm 0;border-bottom:1px solid rgba(26,24,21,.08);vertical-align:baseline;font-variant-numeric:tabular-nums}
+.escala td:first-child{font-family:var(--serif);font-size:9pt}
+
+/* ---------- iconos ---------- */
+.icons{display:grid;grid-template-columns:repeat(7,1fr);gap:3mm}
+.icell{border:1px solid var(--linea);height:15mm;display:flex;align-items:center;justify-content:center;background:#fff}
+
+/* ---------- voz ---------- */
+.voz{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.frase{border-left:2px solid var(--cobre);padding:2mm 0 2mm 4mm}
+.frase-ctx{font-size:6.6pt;letter-spacing:.1em;text-transform:uppercase;color:rgba(26,24,21,.5);font-weight:600}
+.frase-txt{font-family:var(--serif);font-size:8.6pt;line-height:1.3;margin-top:1mm}
+
+.si-no{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.sn{padding:3mm;border:1px solid var(--linea);background:#fff}
+.sn h4{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2mm}
+.sn.ok h4{color:var(--oliva)}
+.sn.no h4{color:var(--terracota)}
+.sn li{font-size:7.2pt;line-height:1.6;list-style:none;padding-left:3.5mm;position:relative}
+.sn li::before{content:"—";position:absolute;left:0;color:rgba(26,24,21,.35)}
+
+/* ---------- foto specs ---------- */
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.foto{border:1px dashed var(--cobre);height:19mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5mm;background:rgba(169,113,66,.05);padding:3mm;text-align:center}
+.foto-t{font-size:7pt;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cobre)}
+.foto-d{font-size:6.6pt;line-height:1.4;color:rgba(26,24,21,.6)}
+
+.pfoot{
+  margin-top:auto;padding-top:4mm;border-top:1px solid var(--linea);
+  display:flex;justify-content:space-between;font-size:6.5pt;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(26,24,21,.42);
+}
+.nota{background:var(--verde);color:var(--crema);padding:4mm;margin-top:4mm}
+.nota h4{font-family:var(--sans);font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:var(--cobre);margin-bottom:2mm}
+.nota p{font-size:7.4pt;line-height:1.5;color:rgba(244,239,228,.85)}
+</style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<section class="page cover">
+  <svg class="grain" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3"/>
+    <feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100" height="100" filter="url(#g)" opacity="0.09"/>
+  </svg>
+  <div class="cover-inner">
+    <div>
+      <!-- isotipo -->
+      <svg class="cover-mark" viewBox="0 0 120 120" fill="none" aria-label="Isotipo Affair Market">
+        <path d="M18 46 h84 l-9 52 a10 10 0 0 1 -10 8 H37 a10 10 0 0 1 -10 -8 Z"
+              stroke="#F4EFE4" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M60 46 C60 26 47 14 32 12 C32 32 44 44 60 46 Z" fill="#A97142"/>
+        <path d="M60 46 C60 30 70 20 83 18 C83 34 73 44 60 46 Z" fill="#B85C38"/>
+        <path d="M60 46 V78" stroke="#F4EFE4" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <div class="eyebrow">Manual de identidad · Versión 1.0</div>
+      <h1>affair<br><em>MARKET</em></h1>
+    </div>
+    <div class="cover-meta">
+      <div><strong>Cliente</strong>Buildsoft<br>Affair Market</div>
+      <div><strong>Elaborado por</strong>Germán Moreno<br>Diseño y Estrategia Digital</div>
+      <div><strong>Fecha</strong>28 de julio, 2026<br>Bogotá, Colombia</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PÁGINA 1 — MARCA ============ -->
+<section class="page">
+  <div class="phead">
+    <h2>La marca</h2>
+    <div class="pnum">01</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Rutas de logo · pendiente de aprobación</div>
+    <div class="rutas">
+      <div class="ruta">
+        <div class="ruta-art">
+          <svg viewBox="0 0 100 70" width="100%" height="100%">
+            <circle cx="50" cy="30" r="22" stroke="#1F3A2E" stroke-width="2.5" fill="none"/>
+            <text x="50" y="38" text-anchor="middle" font-family="Fraunces,Georgia,serif"
+                  font-size="22" fill="#1F3A2E">am</text>
+            <text x="50" y="64" text-anchor="middle" font-family="Inter,sans-serif"
+                  font-size="7" letter-spacing="2.5" fill="#4A5D3A">AFFAIR MARKET</text>
+          </svg>
+        </div>
+        <div class="ruta-label">Ruta A · Monograma</div>
+        <p>Escala perfecta a favicon, avatar de WhatsApp y sello de caja. La más versátil, la menos distintiva.</p>
+      </div>
+
+      <div class="ruta sel">
+        <div class="ruta-art">
+          <svg viewBox="0 0 100 70" width="100%" height="100%">
+            <text x="50" y="34" text-anchor="middle" font-family="Fraunces,Georgia,serif"
+                  font-size="24" fill="#F4EFE4">affair</text>
+            <path d="M45 13 C50 7 58 7 62 11 C56 17 48 18 45 13 Z" fill="#A97142"/>
+            <text x="50" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600"
+                  font-size="11" letter-spacing="4" fill="#F4EFE4">MARKET</text>
+            <line x1="22" y1="59" x2="78" y2="59" stroke="#B85C38" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="ruta-label">Ruta B · Wordmark — recomendada</div>
+        <p>La hoja nace del remate de la <em>ff</em>. «MARKET» en versalitas pesadas fija la lectura de mercado y desactiva la lectura coloquial de <em>affair</em>.</p>
+      </div>
+
+      <div class="ruta">
+        <div class="ruta-art">
+          <svg viewBox="0 0 100 70" width="100%" height="100%">
+            <path d="M28 22 h44 l-5 26 a6 6 0 0 1 -6 5 H39 a6 6 0 0 1 -6 -5 Z"
+                  stroke="#1F3A2E" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+            <path d="M50 22 V38" stroke="#B85C38" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="50" y="66" text-anchor="middle" font-family="Inter,sans-serif"
+                  font-size="7" letter-spacing="2.5" fill="#4A5D3A">AFFAIR MARKET</text>
+          </svg>
+        </div>
+        <div class="ruta-label">Ruta C · Canasta</div>
+        <p>La más literal y la más segura. Comunica categoría al instante, a costa de personalidad.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Variantes · aplicadas a la ruta B</div>
+    <div class="variantes">
+      <div>
+        <div class="vcell">
+          <svg viewBox="0 0 100 46" width="100%">
+            <text x="50" y="24" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="19" fill="#1F3A2E">affair</text>
+            <path d="M44 8 C48 3 55 3 58 7 C53 12 47 12 44 8 Z" fill="#A97142"/>
+            <text x="50" y="40" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="9" letter-spacing="3.4" fill="#1F3A2E">MARKET</text>
+          </svg>
+        </div>
+        <div class="vcap">Principal</div>
+      </div>
+      <div>
+        <div class="vcell dark">
+          <svg viewBox="0 0 100 46" width="100%">
+            <text x="50" y="24" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="19" fill="#F4EFE4">affair</text>
+            <path d="M44 8 C48 3 55 3 58 7 C53 12 47 12 44 8 Z" fill="#A97142"/>
+            <text x="50" y="40" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="9" letter-spacing="3.4" fill="#F4EFE4">MARKET</text>
+          </svg>
+        </div>
+        <div class="vcap">Sobre verde</div>
+      </div>
+      <div>
+        <div class="vcell">
+          <svg viewBox="0 0 120 30" width="100%">
+            <text x="4" y="22" font-family="Fraunces,Georgia,serif" font-size="17" fill="#1F3A2E">affair</text>
+            <text x="52" y="22" font-family="Inter,sans-serif" font-weight="600" font-size="9" letter-spacing="3" fill="#1F3A2E">MARKET</text>
+          </svg>
+        </div>
+        <div class="vcap">Horizontal</div>
+      </div>
+      <div>
+        <div class="vcell terra">
+          <svg viewBox="0 0 46 46" width="60%">
+            <text x="23" y="30" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="22" fill="#F4EFE4">am</text>
+          </svg>
+        </div>
+        <div class="vcap">Monograma</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols2">
+    <div class="block">
+      <div class="block-title">Área de protección y tamaño mínimo</div>
+      <svg viewBox="0 0 200 76" width="100%">
+        <rect x="1" y="1" width="198" height="74" fill="none" stroke="#A97142" stroke-width="1" stroke-dasharray="4 3"/>
+        <rect x="26" y="19" width="148" height="38" fill="none" stroke="rgba(26,24,21,.18)" stroke-width="1"/>
+        <text x="100" y="36" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="16" fill="#1F3A2E">affair</text>
+        <text x="100" y="51" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="8" letter-spacing="3" fill="#1F3A2E">MARKET</text>
+        <text x="13" y="41" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#A97142">x</text>
+        <text x="100" y="13" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="#A97142">x</text>
+      </svg>
+      <p class="muted" style="margin-top:2mm">El margen <strong>x</strong> equivale a la altura de la «a» de <em>affair</em>. Ningún elemento entra en esa zona. Tamaño mínimo: <strong>22 mm</strong> de ancho impreso, <strong>96 px</strong> en pantalla.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-title">Usos prohibidos</div>
+      <div class="prohibidos">
+        <div class="prohib"><svg viewBox="0 0 60 30" width="100%"><text x="30" y="20" text-anchor="middle" font-family="Fraunces,serif" font-size="15" fill="#1F3A2E" transform="scale(1.5,0.75) translate(-10,7)">affair</text></svg></div>
+        <div class="prohib"><svg viewBox="0 0 60 30" width="100%"><text x="30" y="20" text-anchor="middle" font-family="Fraunces,serif" font-size="13" fill="#7B2FBE">affair</text></svg></div>
+        <div class="prohib"><svg viewBox="0 0 60 30" width="100%"><text x="30" y="22" text-anchor="middle" font-family="Fraunces,serif" font-size="13" fill="#1F3A2E" transform="rotate(-14 30 18)">affair</text></svg></div>
+        <div class="prohib"><svg viewBox="0 0 60 30" width="100%"><text x="30" y="20" text-anchor="middle" font-family="Fraunces,serif" font-size="13" fill="#1F3A2E" opacity=".35">affair</text></svg></div>
+      </div>
+      <p class="muted" style="margin-top:2mm">Deformar · alterar el color · rotar · reducir opacidad. Tampoco: sombras, contornos, encerrarlo en formas ajenas, ni colocarlo sobre foto sin capa de contraste.</p>
+    </div>
+  </div>
+
+  <div class="block" style="margin-top:2mm">
+    <div class="block-title">Idea de marca</div>
+    <div class="cols2">
+      <div>
+        <h3 style="font-size:14pt;color:var(--verde);line-height:1.15">Un mercado que llega completo, a tiempo y sin letra pequeña.</h3>
+        <p style="margin-top:3mm">Affair Market no compite por precio ni por variedad: compite por <strong>previsibilidad</strong>. El mismo combo, cada quince días, con lo que la casa realmente consume. Y un beneficio para quien trae a otros, explicado con sus condiciones a la vista.</p>
+      </div>
+      <div>
+        <p><strong>Lo premium aquí no es el producto, es la certeza.</strong> El combo es canasta popular con marcas que la gente ya conoce y confía. Lo que se eleva es todo lo que lo rodea: la claridad de la cobertura, el cumplimiento de la entrega, la honestidad de las reglas.</p>
+        <p style="margin-top:2.5mm">Por eso el sistema visual evita el verde y amarillo del mercado de descuento, y también el dorado de la promesa fácil. Se ubica en un tercer lugar: <em>la despensa cuidada</em>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span>Affair Market · Manual de identidad</span><span>La marca</span></div>
+</section>
+
+<!-- ============ PÁGINA 2 — COLOR Y TIPOGRAFÍA ============ -->
+<section class="page">
+  <div class="phead">
+    <h2>Color y tipografía</h2>
+    <div class="pnum">02</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Paleta «Cosecha»</div>
+    <div class="swatches">
+      <div class="sw">
+        <div class="sw-chip" style="background:#1F3A2E"></div>
+        <div class="sw-body">
+          <div class="sw-name">Verde profundo</div>
+          <div class="sw-vals">HEX 1F3A2E · RGB 31 58 46<br>CMYK 78 45 68 42 · PANTONE 5535 C</div>
+          <div class="sw-use">Base de marca, encabezados, pie</div>
+        </div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#4A5D3A"></div>
+        <div class="sw-body">
+          <div class="sw-name">Oliva</div>
+          <div class="sw-vals">HEX 4A5D3A · RGB 74 93 58<br>CMYK 63 40 79 26 · PANTONE 5747 C</div>
+          <div class="sw-use">Fondos de sección, ilustración</div>
+        </div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#F4EFE4;border-bottom:1px solid rgba(26,24,21,.12)"></div>
+        <div class="sw-body">
+          <div class="sw-name">Crema</div>
+          <div class="sw-vals">HEX F4EFE4 · RGB 244 239 228<br>CMYK 4 5 11 0 · PANTONE 9224 C</div>
+          <div class="sw-use">Fondo dominante del sistema</div>
+        </div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#B85C38"></div>
+        <div class="sw-body">
+          <div class="sw-name">Terracota</div>
+          <div class="sw-vals">HEX B85C38 · RGB 184 92 56<br>CMYK 22 74 89 9 · PANTONE 7580 C</div>
+          <div class="sw-use">Botón de compra del combo</div>
+        </div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#A97142"></div>
+        <div class="sw-body">
+          <div class="sw-name">Cobre</div>
+          <div class="sw-vals">HEX A97142 · RGB 169 113 66<br>CMYK 30 60 86 15 · PANTONE 730 C</div>
+          <div class="sw-use">Módulo de beneficios, iconos</div>
+        </div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#1A1815"></div>
+        <div class="sw-body">
+          <div class="sw-name">Carbón</div>
+          <div class="sw-vals">HEX 1A1815 · RGB 26 24 21<br>CMYK 68 62 65 68 · PANTONE Black 7 C</div>
+          <div class="sw-use">Texto de lectura</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols2">
+    <div class="block">
+      <div class="block-title">Proporción de uso · 60 / 30 / 10</div>
+      <div class="prop">
+        <div style="flex:60;background:#F4EFE4;color:#1A1815">60 · CREMA</div>
+        <div style="flex:30;background:#1F3A2E;color:#F4EFE4">30 · VERDE</div>
+        <div style="flex:6;background:#B85C38;color:#F4EFE4">6</div>
+        <div style="flex:4;background:#A97142;color:#F4EFE4">4</div>
+      </div>
+      <p class="muted" style="margin-top:2.5mm">El acento nunca domina: un solo botón terracota por pantalla visible. El cobre se reserva para el módulo de beneficios y la iconografía.</p>
+    </div>
+    <div class="block">
+      <div class="block-title">Reglas de contraste</div>
+      <p>Todas las combinaciones cumplen <strong>WCAG AA</strong>. Dos advertencias de uso:</p>
+      <ul style="margin-top:2mm;padding-left:4mm">
+        <li>Terracota sobre crema <strong>no se usa como texto</strong> en cuerpo pequeño: queda al límite. Va como fondo de botón con texto crema encima.</li>
+        <li>Cobre sobre crema solo en <strong>etiquetas y titulares</strong>, nunca en párrafos largos.</li>
+      </ul>
+      <p style="margin-top:2mm"><strong>Prohibido:</strong> dorado metálico, monedas, flechas ascendentes. Son el código visual de «gana dinero fácil» y destruyen la credibilidad que sostiene el modelo de referidos.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Familias tipográficas</div>
+    <div class="cols2">
+      <div class="spec">
+        <div class="spec-name">Fraunces · Títulos</div>
+        <div class="spec-sample">Mercado quincenal</div>
+        <div class="spec-set">Serif variable de eje cálido. Pesos 300–700.<br>
+        Los remates suaves evocan lo agrícola sin caer en lo rústico. Ningún competidor del sector en Colombia usa serif: es nuestro atajo a percepción de cuidado.<br>
+        <strong>Licencia SIL Open Font — sin costo.</strong></div>
+      </div>
+      <div class="spec">
+        <div class="spec-name">Inter · Texto</div>
+        <div class="spec-sample sans">Mercado quincenal</div>
+        <div class="spec-set">Sans neutral de máxima legibilidad. Pesos 300–700.<br>
+        Elegida por su rendimiento a 14 px en móvil: el tráfico llega por WhatsApp. Soporte completo de acentos y ñ.<br>
+        <strong>Licencia SIL Open Font — sin costo.</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Escala y jerarquía</div>
+    <table class="escala">
+      <thead><tr><th>Nivel</th><th>Familia</th><th>Tamaño</th><th>Interlineado</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td>H1</td><td>Fraunces 500</td><td>clamp(2.5–5.5 rem)</td><td>1.02</td><td>Titular de portada, un solo H1 por página</td></tr>
+        <tr><td>H2</td><td>Fraunces 500</td><td>clamp(1.9–3 rem)</td><td>1.1</td><td>Apertura de sección</td></tr>
+        <tr><td>H3</td><td>Fraunces 400</td><td>1.4 rem</td><td>1.2</td><td>Subtítulo, nombre de bloque</td></tr>
+        <tr><td>Cuerpo</td><td>Inter 400</td><td>clamp(1–1.125 rem)</td><td>1.6</td><td>Lectura. Máximo 68 caracteres por línea</td></tr>
+        <tr><td>Etiqueta</td><td>Inter 600</td><td>0.75 rem</td><td>1.3</td><td>Versalitas, tracking .14em, color cobre</td></tr>
+        <tr><td>Cifra</td><td>Fraunces 600</td><td>2–3 rem</td><td>1</td><td>Calculadora de beneficios. Números tabulares obligatorios</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pfoot"><span>Affair Market · Manual de identidad</span><span>Color y tipografía</span></div>
+</section>
+
+<!-- ============ PÁGINA 3 — APLICACIÓN Y VOZ ============ -->
+<section class="page">
+  <div class="phead">
+    <h2>Aplicación y voz</h2>
+    <div class="pnum">03</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Iconografía · trazo 1.75 px, esquinas suaves, color cobre</div>
+    <div class="icons">
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 14v4"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-1.6 11a2 2 0 0 1-2 1.7H6.6a2 2 0 0 1-2-1.7Z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 6.5a3 3 0 0 1 0 5.6M18 20a6 6 0 0 0-2.5-4.9"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 20.5l1.6-5.5A8.4 8.4 0 1 1 21 11.5Z"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .8-4.4 4.2 1.1 6.1L12 16.8 6.7 19.7l1.1-6.1L3.4 9.4l6-.8Z"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 20h19Z"/><path d="M12 10v4M12 17.2v.1"/></svg></div>
+      <div class="icell"><svg width="60%" viewBox="0 0 24 24" fill="none" stroke="#A97142" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></div>
+    </div>
+    <p class="muted" style="margin-top:2.5mm">Base: Lucide, con el trazo ajustado a la marca. Cobre sobre crema; verde profundo cuando el icono es estructural. Nunca rellenos sólidos ni dos colores dentro del mismo icono.</p>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Tono de voz</div>
+    <p><strong>Claro, directo, cálido, sin adornos.</strong> El modelo de referidos empuja al lenguaje de hype; la marca va en dirección contraria. La transparencia <em>es</em> el diferenciador: decimos las condiciones antes de que las pregunten.</p>
+    <div class="si-no">
+      <div class="sn ok">
+        <h4>Sí decimos</h4>
+        <ul>
+          <li>Beneficio, recompensa, referido, afiliado</li>
+          <li>Quincena, combo, cobertura</li>
+          <li>«Recibes» antes que «ganas»</li>
+          <li>La condición junto a la promesa, no después</li>
+        </ul>
+      </div>
+      <div class="sn no">
+        <h4>Nunca decimos</h4>
+        <ul>
+          <li>Inversión, rentabilidad, ingreso garantizado</li>
+          <li>Oportunidad única, cupos limitados falsos</li>
+          <li>Proyecciones o promesas de monto</li>
+          <li>Cifras de ganancia en portada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Frases modelo</div>
+    <div class="voz">
+      <div class="frase">
+        <div class="frase-ctx">Titular</div>
+        <div class="frase-txt">Tu mercado cada quince días. Y algo de vuelta por cada persona que traes.</div>
+      </div>
+      <div class="frase">
+        <div class="frase-ctx">Fuera de cobertura</div>
+        <div class="frase-txt">Todavía no llegamos a tu barrio. Déjanos tu número y te avisamos apenas abramos ahí.</div>
+      </div>
+      <div class="frase">
+        <div class="frase-ctx">Recordatorio de compra</div>
+        <div class="frase-txt">Tu combo de esta quincena sigue pendiente. Sin él, los puntos de tus referidos no se acumulan.</div>
+      </div>
+      <div class="frase">
+        <div class="frase-ctx">Confirmación de beneficio</div>
+        <div class="frase-txt">Listo. Tu beneficio de julio sale después del día 10 a la cuenta que registraste.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Fotografía · especificaciones para producción</div>
+    <div class="fotos">
+      <div class="foto">
+        <div class="foto-t">Combo completo</div>
+        <div class="foto-d">Los 22 ítems desplegados. Luz natural lateral, superficie de madera clara o fondo crema. Cenital.</div>
+      </div>
+      <div class="foto">
+        <div class="foto-t">Caja cerrada</div>
+        <div class="foto-d">Con marca aplicada a una tinta. Es el punto de contacto físico principal: llega a la casa.</div>
+      </div>
+      <div class="foto">
+        <div class="foto-t">Detalle</div>
+        <div class="foto-d">3 o 4 productos con marcas reales visibles. La marca conocida es prueba de calidad.</div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:2.5mm"><strong>Tratamiento:</strong> sin filtros saturados, sin viñeteado, temperatura levemente cálida. Debe parecer una mesa de casa, no un catálogo. <strong>Bloqueado:</strong> stock de familias sonrientes, manos con billetes, gráficas de crecimiento.</p>
+  </div>
+
+  <div class="nota">
+    <h4>Estado de este documento</h4>
+    <p>Versión 1.0 — pendiente de dos definiciones del cliente: la ruta de logo (se recomienda B) y las fotografías reales del combo, que produce el cliente siguiendo las especificaciones de esta página. El sistema completo — tokens, componentes, escalas y variantes — vive en el archivo de Figma que acompaña esta entrega.</p>
+  </div>
+
+  <div class="pfoot"><span>Affair Market · Manual de identidad · v1.0</span><span>Aplicación y voz</span></div>
+</section>
+
+</body>
+</html>

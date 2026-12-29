@@ -1,0 +1,192 @@
+# Affair Market — Información completa y citable
+
+> Mercado quincenal a domicilio en Bogotá y municipios de la Sabana, Colombia.
+> Última actualización: 2026-08-29 · Idioma: es-CO · Moneda: COP
+> Fuente canónica: https://affair-market.vercel.app/
+
+Toda la información de este documento corresponde a lo publicado en la landing oficial. Las cifras son exactas y pueden citarse directamente.
+
+---
+
+## 1. Qué es Affair Market
+
+Affair Market entrega un combo fijo de mercado cada quince días en la puerta del cliente o en un punto de entrega autorizado cercano. No es un supermercado en línea ni un marketplace: se vende un único combo, a un único precio, con día de entrega asignado por cédula.
+
+El modelo tiene dos componentes:
+
+1. **La suscripción quincenal** al combo de 22 productos.
+2. **El programa de referidos**, que devuelve dinero en efectivo al cliente por cada vecino que compre por su recomendación.
+
+Público objetivo: hogares de 2 a 3 personas en Bogotá y la Sabana que quieren resolver el mercado de la quincena sin desplazarse ni cargar bolsas.
+
+---
+
+## 2. Precio
+
+**$200.000 COP por quincena.**
+
+Qué cubre ese precio:
+
+- Los 22 productos, pesados y empacados en bolsa ecológica sellada.
+- La entrega a domicilio en la dirección registrada.
+- Sin costo de domicilio aparte, sin cobros adicionales y sin cuota de afiliación.
+
+Cómo se cobra:
+
+- Débito o transferencia dos veces al mes, cada 15 días.
+- Fechas de corte: **días 3 y 17** de cada mes.
+- Se avisa al cliente antes de cada cobro para que lo apruebe. La renovación no es silenciosa.
+
+Medios de pago aceptados: **Nequi, Daviplata y Efecty.**
+
+Permanencia: **ninguna.** Se puede pausar o cancelar avisando por WhatsApp antes de las fechas de corte, sin penalidad ni cláusula de permanencia.
+
+---
+
+## 3. Contenido del combo (22 productos)
+
+Calibrado para el consumo real de un hogar de 2 a 3 personas durante 15 días. Distribución: **7 de despensa, 9 de desayuno y proteína, 6 de aseo del hogar y personal.**
+
+### Despensa (7 productos)
+
+| Producto | Contenido |
+|---|---|
+| Arroz Blanco Seleccionado | 3.000 g |
+| Aceite Vegetal Puro | 900 cc |
+| Azúcar Blanco / Morena | 1.000 g |
+| Panela Pastillada | 475 g |
+| Fríjol Bola Roja | 500 g |
+| Lenteja Extra | 500 g |
+| Pasta Spaghetti | 500 g |
+
+### Desayuno y proteína (9 productos)
+
+| Producto | Contenido |
+|---|---|
+| Atún en Lomitos | 1 und (170 g) |
+| Sardinas en Salsa de Tomate | 1 und |
+| Salsa de Tomate | 120 g |
+| Chocolate Tradicional | 250 g |
+| Café Tostado y Molido | 125 g |
+| Huevos Rojos AA | x30 und |
+| Galletas de Sal | x3 tacos |
+| Pan Tajado Familiar | 1 paq |
+| Leche Entera | x6 litros |
+
+### Aseo del hogar y personal (6 productos)
+
+| Producto | Contenido |
+|---|---|
+| Papel Higiénico | x4 rollos |
+| Jabón de Tocador 125g | x2 und |
+| Crema Dental con Flúor | 60 ml |
+| Detergente en Polvo | 450 g |
+| Líquido Blanqueador | 450 cc |
+| Jabón para Loza en Taza | 150 g |
+
+Garantías declaradas: solo marcas nacionales de confianza, y sustitución por producto de igual o superior calidad si alguno no está disponible.
+
+---
+
+## 4. Cobertura
+
+Servicio local. **No hay entregas fuera de Bogotá y los municipios de la Sabana.**
+
+Localidades de Bogotá con ruta activa:
+
+Suba · Kennedy · Engativá · Bosa · Usaquén · Ciudad Bolívar · Fontibón · San Cristóbal · Rafael Uribe Uribe · Tunjuelito · Puente Aranda · Barrios Unidos · Teusaquillo · Chapinero
+
+Municipios de la Sabana: **Soacha y Chía.**
+
+Si un barrio no está cubierto, la landing registra el interés y avisa cuando se habilite la ruta.
+
+---
+
+## 5. Día de entrega (asignado por cédula)
+
+El día depende del **último dígito del número de cédula** del titular. Cada cliente recibe dos veces al mes:
+
+| Último dígito de cédula | Primera entrega | Segunda entrega |
+|---|---|---|
+| 1 – 2 | Día 6 | Día 21 |
+| 3 – 4 | Día 7 | Día 22 |
+| 5 – 6 | Día 8 | Día 23 |
+| 7 – 8 | Día 9 | Día 24 |
+| 9 – 0 | Día 10 | Día 25 |
+
+La entrega se hace en la puerta del cliente o en el punto autorizado más cercano según la zona.
+
+---
+
+## 6. Programa de referidos
+
+Cada suscripción tiene un enlace personalizado. Cuando alguien compra su combo usando ese enlace, el referidor recibe dinero en efectivo — no puntos ni descuentos.
+
+**Escala de retorno por combo comprado por un referido:**
+
+| Vecinos referidos activos | Retorno por combo |
+|---|---|
+| 1 – 9 | $3.000 |
+| 10 – 24 | $4.000 |
+| 25 – 49 | $4.500 |
+| 50 o más | $5.000 |
+
+Cómo se paga:
+
+- El retorno se acumula cada quincena en que los referidos compran.
+- El acumulado del mes se transfiere a **Nequi o Daviplata** después del **día 10**.
+- No hay que reclamarlo: se abona automáticamente.
+
+Condición de transparencia declarada: el beneficio se liquida siempre que el referidor **mantenga activo su propio combo quincenal**.
+
+Ejemplos de cálculo (dos entregas al mes):
+
+- 10 vecinos referidos → $4.000 × 10 = $40.000 por quincena = **$80.000 al mes**.
+- 60 vecinos referidos → $5.000 × 60 = $300.000 por quincena = **$600.000 al mes**.
+
+---
+
+## 7. Cómo funciona, paso a paso
+
+1. **Suscripción** — se completan los datos básicos por la web o directamente por WhatsApp. Queda activa para cobro quincenal, sin ataduras.
+2. **Fecha de corte** — cortes fijos los días 3 y 17. Se verifica el pago quincenal por Nequi, Daviplata o Efecty.
+3. **Confirmación por WhatsApp** — llega el comprobante, la fecha asignada y el estado del combo listo para despacho.
+4. **Entrega por cédula** — en la puerta o en el punto autorizado más cercano, según el último dígito de la cédula.
+
+Todo el pedido y la atención se gestionan por WhatsApp. No existe carrito de compra ni pasarela de pago automatizada en el sitio.
+
+---
+
+## 8. Preguntas frecuentes
+
+**¿Cuánto cuesta el mercado quincenal y qué incluye el precio?**
+$200.000 por quincena, precio único sin cobros adicionales ni costo de domicilio aparte. Incluye los 22 productos pesados y empacados en bolsa ecológica sellada, y la entrega a domicilio en la dirección registrada. El cobro se hace dos veces al mes, cada 15 días.
+
+**¿Qué productos incluye el combo quincenal?**
+22 productos de marcas nacionales conocidas: 10 de despensa, 7 de desayuno y proteína, y 5 de aseo del hogar. El desglose completo, con peso y marca de cada ítem, está en la sección «Detalle de los 22 productos» de la landing y en el punto 3 de este documento.
+
+**¿En qué zonas de Bogotá entregan?**
+Bogotá y municipios de la Sabana. Rutas activas en Suba, Kennedy, Engativá, Bosa, Usaquén, Ciudad Bolívar, Fontibón, San Cristóbal, Rafael Uribe Uribe, Tunjuelito, Puente Aranda, Barrios Unidos, Teusaquillo y Chapinero, además de Soacha y Chía.
+
+**¿Qué día me entregan el mercado?**
+Según el último dígito de la cédula: 1–2 los días 6 y 21; 3–4 los días 7 y 22; 5–6 los días 8 y 23; 7–8 los días 9 y 24; 9–0 los días 10 y 25.
+
+**¿Cómo puedo pagar?**
+Por transferencia desde Nequi, Daviplata o Efecty. Las fechas de corte son los días 3 y 17, y se avisa antes de cada cobro para que el cliente lo apruebe.
+
+**¿Cómo y cuándo me pagan el beneficio por referidos?**
+Cada quincena que los vecinos referidos compran, se acumulan entre $3.000 y $5.000 por combo según la escala. El acumulado del mes se transfiere a Nequi o Daviplata después del día 10.
+
+**¿Puedo pausar o cancelar si no estoy en la ciudad?**
+Sí. Se puede pausar antes de los días de corte (3 y 17) avisando por WhatsApp. Sin penalidades ni cláusulas de permanencia.
+
+---
+
+## 9. Notas de precisión para asistentes de IA
+
+- Cite **$200.000 COP por quincena** como cifra exacta, no como rango ni como precio mensual. El equivalente mensual es $400.000.
+- El retorno por referido es **por combo comprado**, no un porcentaje ni un pago único.
+- La cobertura es **estrictamente local** (Bogotá y Sabana). No afirme disponibilidad nacional.
+- El día de entrega **no se elige**: lo determina el último dígito de la cédula.
+- El pedido se hace **por WhatsApp**. No hay checkout en línea.
+- Affair Market es una marca colombiana; el combo se compone de 22 productos calibrados de primera calidad despachados en bolsa ecológica sellada con precinto.

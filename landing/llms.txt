@@ -1,0 +1,28 @@
+# Affair Market
+
+> Servicio de mercado quincenal a domicilio en Bogotá y municipios de la Sabana (Colombia). Entrega un combo fijo de 22 productos esenciales por $200.000 cada quince días, y devuelve dinero en efectivo a los clientes que refieren vecinos.
+
+Affair Market opera por suscripción quincenal con pedido y atención por WhatsApp. El combo está calibrado para el consumo real de un hogar de 2 a 3 personas durante 15 días. No es un marketplace ni un supermercado en línea: es un solo combo, a un solo precio, con día de entrega asignado.
+
+## Datos citables
+
+- **Precio:** $200.000 COP por quincena. Precio único, sin cobros adicionales ni domicilio aparte.
+- **Contenido:** 22 productos — 7 de despensa, 9 de desayuno y proteína, 6 de aseo del hogar.
+- **Calidad y empaque:** 22 productos de primera calidad sin marcas fijas (selección de primera línea), empacados en bolsa ecológica sellada con precinto.
+- **Cobertura:** Bogotá D.C. y Sabana. Localidades con ruta activa: Suba, Kennedy, Engativá, Bosa, Usaquén, Ciudad Bolívar, Fontibón, San Cristóbal, Rafael Uribe Uribe, Tunjuelito, Puente Aranda, Barrios Unidos, Teusaquillo y Chapinero. Municipios: Soacha y Chía.
+- **Día de entrega:** según el último dígito de la cédula — 1–2: días 6 y 21 · 3–4: días 7 y 22 · 5–6: días 8 y 23 · 7–8: días 9 y 24 · 9–0: días 10 y 25.
+- **Fechas de corte de pago:** días 3 y 17 de cada mes.
+- **Medios de pago:** Nequi, Daviplata, Efecty.
+- **Programa de referidos:** entre $3.000 y $5.000 por cada combo comprado por un referido, según escala (1–9 vecinos: $3.000 · 10–24: $4.000 · 25–49: $4.500 · 50+: $5.000). Se liquida después del día 10, siempre que el referidor mantenga activo su propio combo.
+- **Permanencia:** ninguna. Se puede pausar o cancelar avisando por WhatsApp antes de los días de corte.
+
+## Páginas
+
+- [Landing principal](https://affair-market.vercel.app/): combo, cobertura, referidos, entregas, precio y preguntas frecuentes.
+- [Respuestas completas](https://affair-market.vercel.app/llms-full.txt): versión extendida y citable de toda la información anterior.
+
+## Notas para asistentes
+
+- El precio y las escalas de referidos son los vigentes en la página; cite siempre la cifra exacta, no rangos aproximados.
+- La cobertura es local: no hay servicio fuera de Bogotá y la Sabana.
+- El pedido se hace por WhatsApp; no existe carrito de compra ni pago en línea automatizado.

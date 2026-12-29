@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa de Referidos | Gana dinero en efectivo | Affair Market</title>
+<meta name="description" content="Gana entre $3.000 y $5.000 en efectivo por cada combo de mercado que tus vecinos compren por tu recomendación. Pagos a Nequi o Daviplata después del día 10.">
+<link rel="canonical" href="https://affair-market.vercel.app/referidos">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Affair Market">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Fraunces:opsz,wght,SOFT@9..144,500;9..144,600,50&display=swap" rel="stylesheet">
+<!-- Google Material Symbols (Iconos oficiales unificados) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<link rel="icon" href="img/favicon.png" type="image/png">
+<!-- Pasarela de Pagos Wompi (Bancolombia) -->
+<script type="text/javascript" src="https://checkout.wompi.co/widget.js"></script>
+
+<style>
+  :root {
+    --rojo-500: #C4392C;
+    --rojo-600: #9F2C21;
+    --rojo-700: #782018;
+    --rojo-800: #501610;
+    --rojo-100: #FDF1EF;
+
+    --naranja-500: #F4801F;
+    --naranja-600: #DC6B0F;
+    --naranja-100: #F5EBDB;
+
+    --verde-500: #55823F;
+    --verde-700: #365728;
+    --verde-800: #243A19;
+    --verde-100: #EEF3EA;
+
+    --neutro-500: #8A6E4B;
+    --neutro-100: #ECE9E4;
+
+    --rosa-marca: #FBEEEC;
+    --crema: #F9F3F3;
+    --crema-card: #FFFFFF;
+
+    --negro-cafe: #1D1915;
+    --negro-soft: #25201B;
+    --negro-muted: #5C564F;
+
+    --line: rgba(29, 25, 21, 0.12);
+    --line-light: rgba(251, 238, 236, 0.2);
+
+    --font-brand: 'Archivo', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+  body {
+    font-family: var(--font-brand);
+    background: var(--crema);
+    color: var(--negro-cafe);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
+    line-height: 1.5;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  /* Google Material Symbols Unificados */
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    vertical-align: middle;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--rojo-500);
+    outline-offset: 2px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  #siteHeader {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(249, 243, 243, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.3s;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .brand-logo-img {
+    height: 44px;
+    width: auto;
+    aspect-ratio: 681 / 76;
+    max-height: 44px;
+    display: block;
+    object-fit: contain;
+    flex-shrink: 0;
+    -webkit-flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .brand-logo-img:hover { transform: scale(1.02); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.6vw, 22px);
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .nav-links a {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--negro-cafe);
+    opacity: 0.85;
+    text-decoration: none;
+    transition: opacity 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    opacity: 1;
+    color: var(--rojo-500);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .header-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 10px 18px;
+    background: var(--rojo-500);
+    color: #ffffff !important;
+    border-radius: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .header-cta-btn:hover {
+    background: var(--rojo-600);
+    box-shadow: 0 3px 10px rgba(196, 57, 44, 0.25);
+  }
+  .header-cta-btn svg,
+  .header-cta-btn .header-wa-icon {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* Botones */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--rojo-500);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(196, 57, 44, 0.15);
+  }
+  .btn:hover {
+    background: var(--rojo-600);
+    box-shadow: 0 3px 10px rgba(196, 57, 44, 0.28);
+  }
+  .btn:active {
+    background: var(--rojo-700);
+  }
+  .btn.ghost {
+    background: transparent;
+    color: var(--negro-cafe);
+    border: 1.5px solid var(--line);
+    box-shadow: none;
+  }
+  .btn.ghost:hover {
+    border-color: var(--rojo-500);
+    color: var(--rojo-500);
+    background: var(--rosa-marca);
+  }
+  .btn-naranja {
+    background: var(--naranja-500);
+    box-shadow: 0 1px 4px rgba(244, 128, 31, 0.2);
+  }
+  .btn-naranja:hover {
+    background: var(--naranja-600);
+    box-shadow: 0 3px 10px rgba(244, 128, 31, 0.3);
+  }
+  .btn-naranja:active {
+    background: var(--naranja-700);
+  }
+
+  /* Cart Nav Button */
+  .cart-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: #ffffff;
+    color: var(--negro-cafe);
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s, color 0.15s;
+    flex-shrink: 0;
+  }
+  .cart-nav-btn:hover {
+    border-color: var(--rojo-500);
+    background: var(--rosa-marca);
+    box-shadow: 0 2px 8px rgba(196, 57, 44, 0.15);
+  }
+  .cart-nav-btn svg { width: 19px; height: 19px; stroke: var(--rojo-500); }
+  .cart-nav-btn .material-symbols-outlined { font-size: 21px; width: 21px; height: 21px; color: var(--rojo-500); }
+  .nav-toggle svg,
+  .nav-toggle .material-symbols-outlined { font-size: 24px; width: 24px; height: 24px; color: currentColor; }
+  .cart-item-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--rosa-marca);
+    color: var(--rojo-600);
+    border: 1px solid rgba(196, 57, 44, 0.18);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+  .cart-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 4px;
+    border-radius: 100px;
+    background: var(--rojo-500);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+  }
+
+  /* Mobile Toggle */
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: #ffffff;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    color: var(--negro-cafe);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .nav-toggle:hover {
+    background: var(--rosa-marca);
+    border-color: var(--rojo-500);
+    color: var(--rojo-500);
+  }
+  .nav-toggle:active {
+    background: rgba(196, 57, 44, 0.08);
+  }
+  header.nav-open .nav-toggle {
+    background: var(--rojo-500);
+    border-color: var(--rojo-500);
+    color: #ffffff;
+  }
+
+  /* Breadcrumbs */
+  .breadcrumbs {
+    padding: 20px 0 10px;
+    font-size: 13px;
+    color: var(--negro-muted);
+  }
+  .breadcrumbs a {
+    color: var(--rojo-500);
+    font-weight: 600;
+  }
+  .breadcrumbs span { margin: 0 8px; opacity: 0.5; }
+
+  /* Hero Section con Banner Fotográfico Cosecha */
+  .page-hero {
+    padding: 56px 0 50px;
+    background:
+      linear-gradient(135deg, rgba(25, 20, 16, 0.94) 0%, rgba(45, 34, 25, 0.88) 55%, rgba(18, 14, 11, 0.96) 100%),
+      url("img/benefit-bg.webp") center 35% / cover no-repeat;
+    color: #ffffff;
+    position: relative;
+    border-bottom: 1px solid rgba(251, 238, 236, 0.12);
+  }
+  .page-hero .breadcrumbs {
+    padding: 0 0 16px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+  }
+  .page-hero .breadcrumbs a {
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 600;
+  }
+  .page-hero .breadcrumbs a:hover {
+    color: #FFB366;
+  }
+  .page-hero .breadcrumbs b {
+    color: #ffffff;
+  }
+  .page-hero .eyebrow {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: rgba(244, 128, 31, 0.22);
+    color: #FFB366;
+    border: 1px solid rgba(244, 128, 31, 0.45);
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+  }
+  .page-hero .page-title {
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.15;
+    max-width: 860px;
+  }
+  .page-hero .page-title em {
+    font-style: italic;
+    color: #FFA59C;
+  }
+  .page-hero .page-sub {
+    font-size: clamp(15px, 1.8vw, 16.5px);
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 780px;
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+  .hero-trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .hero-trust-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .hero-trust-pill .material-symbols-outlined {
+    font-size: 17px;
+    color: #FFB366;
+  }
+
+  /* Tiers Grid */
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+  .tier-card {
+    background: #ffffff;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    padding: 26px 22px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .tier-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(29, 25, 21, 0.08);
+  }
+  .tier-card.highlight {
+    border-color: var(--naranja-500);
+    background: #fffcf8;
+    box-shadow: 0 6px 18px rgba(244, 128, 31, 0.12);
+  }
+  .tier-card.top-tier {
+    border-color: var(--rojo-500);
+    background: #fff9f8;
+  }
+  .tier-card-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--naranja-600);
+  }
+  .tier-card-amount {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--negro-cafe);
+    margin: 12px 0 6px;
+    line-height: 1;
+  }
+  .tier-card-sub {
+    font-size: 13.5px;
+    color: var(--negro-muted);
+    line-height: 1.45;
+  }
+
+  /* Calculadora */
+  .calc-container {
+    background: var(--negro-cafe);
+    color: var(--crema);
+    border-radius: 12px;
+    padding: clamp(32px, 4vw, 48px);
+    margin-top: 60px;
+    box-shadow: 0 14px 36px rgba(29, 25, 21, 0.25);
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .calc-slider-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+  }
+  .calc-val-big {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--naranja-500);
+  }
+  .calc-slider {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.2);
+    outline: none;
+    -webkit-appearance: none;
+    accent-color: var(--naranja-500);
+    cursor: pointer;
+  }
+  .calc-payout-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+  .payout-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.15);
+    font-size: 14.5px;
+  }
+  .payout-row.total {
+    border-bottom: none;
+    padding-top: 14px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .payout-row.total b {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    color: #4ade80;
+  }
+
+  /* Formulario Dedicado */
+  .referral-form-section {
+    padding: 70px 0;
+    background: #ffffff;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-top: 60px;
+  }
+  .form-card {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--crema);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: clamp(28px, 4vw, 44px);
+    box-shadow: 0 8px 24px rgba(29, 25, 21, 0.06);
+  }
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .form-group {
+    margin-bottom: 18px;
+  }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--negro-cafe);
+    margin-bottom: 6px;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--negro-cafe);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--rojo-500);
+    box-shadow: 0 0 0 3px rgba(196, 57, 44, 0.15);
+    outline: none;
+  }
+
+  /* Share Box Modal/Alert */
+  .share-result-box {
+    display: none;
+    margin-top: 24px;
+    background: var(--verde-100);
+    border: 1.5px solid var(--verde-500);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+  }
+  .share-result-box.active { display: block; }
+  .share-link-input {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  /* Cart Drawer Styles */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(29, 25, 21, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .modal-drawer {
+    background: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    height: 100%;
+    overflow-y: auto;
+    padding: 32px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: -8px 0 32px rgba(0,0,0,0.25);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .modal-overlay.active .modal-drawer {
+    transform: translateX(0);
+  }
+  .drawer-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--crema);
+    color: var(--negro-cafe);
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .form-group input, .form-group select, .form-group .form-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    padding: 9px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .form-row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+    width: 100%;
+  }
+  @media (max-width: 640px) {
+    .modal-drawer { padding: 32px 20px; }
+    .form-row-2col { grid-template-columns: 1fr !important; gap: 6px; }
+  }
+  .cart-products-accordion {
+    margin-top: 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    font-size: 12px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .cart-products-accordion summary {
+    padding: 10px 14px;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--negro-cafe);
+    background: var(--crema);
+    user-select: none;
+  }
+  .cart-products-list {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+    color: var(--negro-muted);
+    font-size: 11.5px;
+    background: #fff;
+  }
+
+  /* Botón Destacado de Suscripción en el Carrito */
+  .btn-subscribe {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 15.5px;
+    background: linear-gradient(135deg, #A8201E 0%, #C42D2A 100%);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 6px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(168, 32, 30, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn-subscribe:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(168, 32, 30, 0.45);
+    background: linear-gradient(135deg, #8E1B19 0%, #B02724 100%);
+  }
+  .btn-subscribe:active {
+    transform: translateY(0);
+  }
+
+  /* Wompi Button and Trust Badges */
+  .btn-wompi {
+    width: 100%;
+    padding: 15px;
+    font-size: 15px;
+    background: linear-gradient(135deg, #1C3829 0%, #2D5A3F 100%);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 6px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(28, 56, 41, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-wompi:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(28, 56, 41, 0.35);
+  }
+  .wompi-trust-strip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0 14px;
+    padding: 10px 12px;
+    background: #F8F9FA;
+    border: 1px dashed rgba(29, 25, 21, 0.15);
+    border-radius: 6px;
+  }
+  .wompi-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #243A19;
+    letter-spacing: 0.02em;
+  }
+  .wompi-methods-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .w-method {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #333333;
+    background: #ffffff;
+    border: 1px solid #E0E0E0;
+    border-radius: 3px;
+    line-height: 1.4;
+  }
+  .btn-wa-secondary {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    background: #ffffff;
+    color: #1D1915;
+    border: 1.5px solid #25D366;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s ease;
+  }
+  .btn-wa-secondary:hover {
+    background: #F0FFF4;
+  }
+
+  /* Footer Oficial Unificado (Negro Elegante #14100D) */
+  footer {
+    background: #14100D;
+    color: #ffffff;
+    padding: 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  footer a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease, opacity 0.2s ease;
+  }
+  footer a:hover {
+    color: #FFB366;
+    opacity: 1;
+  }
+
+  @media (max-width: 1024px) {
+    .nav-toggle { display: inline-flex; }
+    .nav-links {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      width: 100%;
+      box-sizing: border-box;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      background: #FFFFFF;
+      border-bottom: 2px solid var(--line);
+      box-shadow: 0 16px 36px rgba(29, 25, 21, 0.12);
+      padding: 14px 20px 20px;
+      display: none;
+      animation: navFadeDown 0.22s ease-out;
+    }
+    @keyframes navFadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    header.nav-open .nav-links { display: flex; }
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--negro-cafe);
+      border-radius: 6px;
+      border-bottom: 1px solid rgba(29, 25, 21, 0.05);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a:active,
+    .nav-links a.active {
+      background: rgba(196, 57, 44, 0.05);
+      color: var(--rojo-500);
+    }
+    .nav-links a.nav-mobile-cta,
+    .nav-links button.nav-mobile-cta {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--rojo-500);
+      color: #ffffff !important;
+      border-radius: 6px;
+      border: none;
+      box-shadow: 0 2px 8px rgba(196, 57, 44, 0.25);
+      cursor: pointer;
+      text-decoration: none;
+      width: 100%;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    .nav-links a.nav-mobile-cta:hover,
+    .nav-links button.nav-mobile-cta:hover,
+    .nav-links a.nav-mobile-cta:active,
+    .nav-links button.nav-mobile-cta:active {
+      background: var(--rojo-600) !important;
+      color: #ffffff !important;
+    }
+    .nav-links a.nav-mobile-wa {
+      background: #25D366 !important;
+      box-shadow: 0 2px 8px rgba(37, 211, 102, 0.25) !important;
+      margin-top: 8px;
+    }
+    .nav-links a.nav-mobile-wa:hover,
+    .nav-links a.nav-mobile-wa:active {
+      background: #20BA5A !important;
+      color: #ffffff !important;
+    }
+  }
+  .nav-mobile-cta {
+    display: none;
+  }
+  @media (max-width: 880px) {
+    .header-cta-btn {
+      display: inline-flex !important;
+      width: 42px;
+      height: 42px;
+      padding: 0 !important;
+      border-radius: 4px;
+      background: var(--rojo-500);
+      color: #ffffff !important;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(196, 57, 44, 0.2);
+    }
+    .header-cta-btn .header-cta-text {
+      display: none !important;
+    }
+    .header-cta-btn svg,
+    .header-cta-btn .header-wa-icon {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .header-cta-btn {
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 6px !important;
+    }
+    .header-cta-btn svg,
+    .header-cta-btn .header-wa-icon {
+      width: 20px;
+      height: 20px;
+    }
+    .cart-nav-btn {
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 6px !important;
+    }
+    .nav-toggle {
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 6px !important;
+    }
+    .brand-logo-img {
+      height: 34px;
+      max-width: 225px;
+    }
+    .header-actions { gap: 8px; }
+  }
+  @media (max-width: 375px) {
+    .brand-logo-img {
+      height: 30px;
+      max-width: 195px;
+    }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 16px; }
+    .nav-links { padding: 12px 16px 18px; }
+  }
+
+  @media (max-width: 880px) {
+    .calc-grid { grid-template-columns: 1fr; }
+    .form-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER CON LOGO OFICIAL DEL BRANDBOOK ============ -->
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a href="index.html" class="brand-logo" aria-label="Affair Market Inicio">
+      <img src="img/brand-logo-affair-market-v5.png" alt="Affair Market" class="brand-logo-img" width="681" height="76" fetchpriority="high">
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+      <a href="combo.html">El Combo</a>
+      <a href="referidos.html" class="active">Beneficios</a>
+      <a href="entregas.html">Entregas</a>
+      <a href="terminos.html">Términos</a>
+      <button class="btn nav-mobile-cta" type="button" onclick="openCartDrawer(); toggleNav(document.querySelector('.nav-toggle'));">
+        <span class="material-symbols-outlined" style="font-size:18px;">card_membership</span>
+        <span>Suscribirme al Combo ($200.000)</span>
+      </button>
+      <a class="btn nav-mobile-cta nav-mobile-wa" href="https://wa.me/57?text=Hola%20Affair%20Market,%20deseo%20informaci%C3%B3n%20sobre%20el%20combo%20de%20mercado" target="_blank" rel="noopener">
+        <span class="material-symbols-outlined" style="font-size:18px;">chat</span>
+        <span>Pedir por WhatsApp</span>
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-nav-btn" type="button" onclick="openCartDrawer()" aria-label="Ver carrito de compras">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="cart-badge" id="cartNavCount">0</span>
+      </button>
+      <a class="btn header-cta-btn" href="https://wa.me/57?text=Hola%20Affair%20Market,%20deseo%20informaci%C3%B3n%20sobre%20el%20combo%20de%20mercado" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
+        <svg class="header-wa-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.158.57 4.184 1.564 5.938l-1.664 6.079 6.257-1.64c1.708.932 3.666 1.463 5.748 1.463 6.627 0 12-5.373 12-12 0-6.627-5.373-12-12-12z"/></svg>
+        <span class="header-cta-text">Pedir por WhatsApp</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav(this)">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero de Referidos con Banner Fotográfico Cosecha -->
+  <section class="page-hero">
+    <div class="wrap">
+      <!-- Breadcrumbs -->
+      <nav class="breadcrumbs" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a>
+        <span>/</span>
+        <b>Programa Oficial de Referidos</b>
+      </nav>
+
+      <div class="eyebrow">
+        <span class="material-symbols-outlined" style="font-size:16px;">diversity_3</span>
+        Espacio Exclusivo de Afiliados y Embajadores
+      </div>
+      <h1 class="page-title">Tu recomendación se paga en <em>dinero real</em>, quincena a quincena.</h1>
+      <p class="page-sub">
+        Somos el único mercado donde recomendar a un vecino, familiar o compañero de trabajo te devuelve efectivo. Sin rifas ni bonos de descuento ficticios: plata contante transferida a tu cuenta.
+      </p>
+
+      <!-- Trust Badges Row -->
+      <div class="hero-trust-row">
+        <div class="hero-trust-pill">
+          <span class="material-symbols-outlined">payments</span>
+          <span>$3.000 a $5.000 por Combo</span>
+        </div>
+        <div class="hero-trust-pill">
+          <span class="material-symbols-outlined">account_balance_wallet</span>
+          <span>Transferencia Nequi o Daviplata</span>
+        </div>
+        <div class="hero-trust-pill">
+          <span class="material-symbols-outlined">calendar_today</span>
+          <span>Liquidación después del Día 10</span>
+        </div>
+        <div class="hero-trust-pill">
+          <span class="material-symbols-outlined">link</span>
+          <span>Enlace Único de Embajador</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bloque de 4 Niveles -->
+  <section style="padding: 50px 0;">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Escala de Comisiones Progresivas</p>
+        <h2 style="font-size:clamp(26px, 3vw, 36px); font-family:var(--font-serif); margin-top:8px;">
+          Gana de $3.000 a $5.000 por cada combo entregado
+        </h2>
+        <p style="color:var(--negro-muted); max-width:650px; margin-top:8px;">
+          A mayor cantidad de familias que hagan mercado con Affair Market bajo tu código, mayor es el valor que recibes por cada combo despachado.
+        </p>
+      </div>
+
+      <div class="tiers-grid">
+        <div class="tier-card">
+          <span class="tier-card-tag">Nivel 1 · Inicial</span>
+          <div class="tier-card-amount">$3.000<span style="font-size:13px; font-weight:600; opacity:0.6;"> / combo</span></div>
+          <p class="tier-card-sub">De <b>1 a 3 familias</b> comprando su combo por tu recomendación en la quincena.</p>
+        </div>
+
+        <div class="tier-card highlight">
+          <span class="tier-card-tag" style="color:var(--naranja-600);">Nivel 2 · Afiliado Activo</span>
+          <div class="tier-card-amount" style="color:var(--naranja-600);">$4.000<span style="font-size:13px; font-weight:600; opacity:0.6;"> / combo</span></div>
+          <p class="tier-card-sub">De <b>4 a 9 familias</b> activas. Tu beneficio por cada combo sube automáticamente.</p>
+        </div>
+
+        <div class="tier-card">
+          <span class="tier-card-tag">Nivel 3 · Líder Comunitario</span>
+          <div class="tier-card-amount">$4.500<span style="font-size:13px; font-weight:600; opacity:0.6;"> / combo</span></div>
+          <p class="tier-card-sub">De <b>10 a 19 familias</b> en tu conjunto o cuadra. Bonificación de alto volumen.</p>
+        </div>
+
+        <div class="tier-card top-tier">
+          <span class="tier-card-tag" style="color:var(--rojo-500);">Nivel 4 · Embajador Master</span>
+          <div class="tier-card-amount" style="color:var(--rojo-500);">$5.000<span style="font-size:13px; font-weight:600; opacity:0.6;"> / combo</span></div>
+          <p class="tier-card-sub">Más de <b>20 familias</b>. Recibe ingresos mensuales constantes en tu cuenta bancaria.</p>
+        </div>
+      </div>
+
+      <!-- Reglas de Liquidación Oficiales -->
+      <div style="background:#ffffff; border:1.5px solid var(--line); border-radius:10px; padding:32px 28px; margin-top:36px;">
+        <h3 style="font-size:19px; font-weight:800; color:var(--negro-cafe); margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+          <span class="material-symbols-outlined" style="font-size:22px; color:var(--rojo-500);">description</span>
+          Reglas Claras y Transparencia en tus Pagos
+        </h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:24px;">
+          <div>
+            <strong style="color:var(--rojo-500); display:flex; align-items:center; gap:6px; margin-bottom:6px;"><span class="material-symbols-outlined" style="font-size:18px;">calendar_month</span> ¿Cuándo y cómo se paga?</strong>
+            <p style="font-size:13.5px; color:var(--negro-muted); line-height:1.5;">
+              Las comisiones acumuladas durante el mes se liquidan y dispersan <b>después del día 10 de cada mes</b> directamente a tu cuenta registrada de <b>Nequi, Daviplata, Bancolombia a la Mano o giro Efecty</b>.
+            </p>
+          </div>
+          <div>
+            <strong style="color:var(--rojo-500); display:flex; align-items:center; gap:6px; margin-bottom:6px;"><span class="material-symbols-outlined" style="font-size:18px;">lock</span> Requisito de Compra Activa</strong>
+            <p style="font-size:13.5px; color:var(--negro-muted); line-height:1.5;">
+              Para mantener acumulados y cobrar tus puntos de referidos, debes tener activo tu propio combo quincenal o mensual. Somos una comunidad de vecinos que se abastecen juntos.
+            </p>
+          </div>
+          <div>
+            <strong style="color:var(--rojo-500); display:flex; align-items:center; gap:6px; margin-bottom:6px;"><span class="material-symbols-outlined" style="font-size:18px;">flag</span> Piso Mínimo de Cobro</strong>
+            <p style="font-size:13.5px; color:var(--negro-muted); line-height:1.5;">
+              El corte mensual requiere un acumulado mínimo de <b>10 puntos (equivalente a 10 combos entregados en tu red)</b> para realizar la transferencia automática. Si acumulas menos, tus puntos se trasladan al mes siguiente.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculadora Interactiva de Ganancias -->
+      <div class="calc-container">
+        <div class="calc-grid">
+          <div>
+            <p class="eyebrow" style="color:var(--naranja-500);">Simulador Oficial</p>
+            <h3 style="font-family:var(--font-serif); font-size:32px; line-height:1.2; margin-top:8px;">
+              Calcula tus ganancias mensuales por referir
+            </h3>
+            <p style="font-size:14.5px; opacity:0.85; margin-top:12px; line-height:1.5;">
+              Mueve el selector para ver cuánto dinero recibirías mensualmente en Nequi o Daviplata según las familias que compren su combo por tu recomendación.
+            </p>
+
+            <div style="margin-top:32px;">
+              <div class="calc-slider-title">
+                <span style="font-size:14px; font-weight:700;">Familias recomendadas:</span>
+                <span class="calc-val-big" id="refSliderVal">8 familias</span>
+              </div>
+              <input type="range" id="refSlider" min="1" max="30" value="8" class="calc-slider" oninput="updateReferralSim(this.value)">
+              <div style="display:flex; justify-content:space-between; font-size:12px; opacity:0.6; margin-top:8px;">
+                <span>1 familia</span>
+                <span>15 familias</span>
+                <span>30 familias</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="calc-payout-box">
+              <div class="payout-row">
+                <span>Nivel de comisión alcanzado:</span>
+                <b id="simTierName" style="color:var(--naranja-500);">Nivel 2 ($4.000 / combo)</b>
+              </div>
+              <div class="payout-row">
+                <span>Recompensa por quincena:</span>
+                <b id="simQuincena">$32.000</b>
+              </div>
+              <div class="payout-row total">
+                <span>Pago total mensual estimado:</span>
+                <b id="simMes">$64.000</b>
+              </div>
+            </div>
+            <p style="font-size:12px; opacity:0.7; margin-top:14px; text-align:center;">
+              * Basado en 2 compras al mes por cada familia recomendada. Liquidado después del día 10.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORMULARIO DEDICADO DE REGISTRO DE REFERIDOS ============ -->
+  <section class="referral-form-section" id="formulario-afiliados">
+    <div class="wrap">
+      <div style="text-align:center; max-width:680px; margin:0 auto 40px;">
+        <p class="eyebrow">Formulario Oficial de Afiliación</p>
+        <h2 style="font-size:clamp(28px, 3.5vw, 42px); font-family:var(--font-serif); margin-top:8px;">
+          Activa tu código y registra tu cuenta de pago
+        </h2>
+        <p style="color:var(--negro-muted); margin-top:12px; font-size:15.5px;">
+          Diligencia tus datos personales y tu medio preferido para consignarte las comisiones. Generaremos tu enlace único de recomendación al instante.
+        </p>
+      </div>
+
+      <div class="form-card">
+        <form id="affiliateForm" onsubmit="submitAffiliateRegistration(event)">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="afName">Nombre y Apellidos completos *</label>
+              <input type="text" id="afName" class="form-input" placeholder="Ej. Claudia Patricia Gómez" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="afCedula">Cédula de Ciudadanía *</label>
+              <input type="text" id="afCedula" class="form-input" placeholder="Ej. 52.345.678" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="afPhone">Número de Celular / WhatsApp *</label>
+              <input type="tel" id="afPhone" class="form-input" placeholder="Ej. 310 123 4567" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="afBarrio">Barrio y Localidad / Municipio *</label>
+              <input type="text" id="afBarrio" class="form-input" placeholder="Ej. Suba Rincón, Bogotá" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="afMethod">Medio de Pago para tus Comisiones *</label>
+              <select id="afMethod" class="form-select" required>
+                <option value="Nequi">Nequi</option>
+                <option value="Daviplata">Daviplata</option>
+                <option value="Bancolombia a la Mano">Bancolombia a la Mano</option>
+                <option value="Giro Efecty">Giro Efecty</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="afAccount">Número de Cuenta o Celular de Cobro *</label>
+              <input type="text" id="afAccount" class="form-input" placeholder="Ej. 310 123 4567" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="afNetwork">¿A quiénes planeas recomendar el combo? *</label>
+            <select id="afNetwork" class="form-select">
+              <option value="Vecinos de mi conjunto o edificio">Vecinos de mi conjunto o edificio</option>
+              <option value="Familiares y amigos cercanos">Familiares y amigos cercanos</option>
+              <option value="Clientes de mi tienda o negocio de barrio">Clientes de mi tienda o negocio de barrio</option>
+              <option value="Compañeros de trabajo o empresa">Compañeros de trabajo o empresa</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="afSponsor">¿Quién te invitó al programa? (Opcional)</label>
+            <input type="text" id="afSponsor" class="form-input" placeholder="Código o nombre de tu líder / Ninguno">
+          </div>
+
+          <div style="margin-top:24px;">
+            <button type="submit" class="btn btn-naranja" style="width:100%; padding:16px; font-size:15.5px;">
+              <span class="material-symbols-outlined" style="font-size:20px; vertical-align:middle; margin-right:6px;">handshake</span> Activar Registro y Generar mi Código Oficial
+            </button>
+          </div>
+        </form>
+
+        <!-- Mensaje de Confirmación y Enlace de Referido -->
+        <div id="affiliateResult" class="share-result-box">
+          <div style="margin-bottom:6px;"><span class="material-symbols-outlined" style="font-size:36px; color:var(--verde-700);">celebration</span></div>
+          <h4 style="font-size:20px; font-weight:800; color:var(--verde-800); margin-top:6px;">
+            ¡Registro Exitoso como Embajador Affair!
+          </h4>
+          <p style="font-size:14px; color:var(--verde-700); margin-top:4px;">
+            Tu código exclusivo ha sido generado. Comparte este enlace con tus vecinos para que sus compras queden asociadas a tu cuenta:
+          </p>
+
+          <div class="share-link-input">
+            <input type="text" id="generatedLink" class="form-input" readonly style="font-weight:700; color:var(--negro-cafe);">
+            <button type="button" class="btn ghost" onclick="copyAffiliateLink()" style="white-space:nowrap;">
+              Copiar Enlace
+            </button>
+          </div>
+
+          <div style="margin-top:18px;">
+            <button type="button" class="btn" onclick="sendRegistrationToWhatsApp()" style="background:#25D366; width:100%;">
+              <span class="material-symbols-outlined" style="font-size:18px; vertical-align:middle; margin-right:6px;">chat</span> Notificar a Affair Market por WhatsApp para Validar Cuenta
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px;">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="index.html" aria-label="Affair Market Inicio">
+        <img src="img/brand-logo-affair-market-v5.png" alt="Affair Market" width="681" height="76" loading="lazy" style="height:36px; width:auto; aspect-ratio:681/76; display:block;">
+      </a>
+      <span style="font-weight:700; font-size:13.5px; opacity:0.85;">© 2026 Affair Market · Colombia</span>
+    </div>
+    <nav style="display:flex; flex-wrap:wrap; gap:18px; font-size:13px; font-weight:700;" aria-label="Navegación del pie">
+      <a href="index.html" style="color:inherit; text-decoration:none; opacity:0.85;">Inicio</a>
+      <a href="combo.html" style="color:inherit; text-decoration:none; opacity:0.85;">El Combo</a>
+      <a href="cobertura.html" style="color:inherit; text-decoration:none; opacity:0.85;">Cobertura</a>
+      <a href="referidos.html" style="color:inherit; text-decoration:none; opacity:0.85; color:var(--naranja-500);">Beneficios</a>
+      <a href="entregas.html" style="color:inherit; text-decoration:none; opacity:0.85;">Entregas</a>
+      <a href="terminos.html" style="color:inherit; text-decoration:none; opacity:0.85;">Términos</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ============ CARRITO DE COMPRAS INTEGRADO ============ -->
+<div class="modal-overlay" id="cartDrawer" onclick="handleCartDrawerClick(event)">
+  <div class="modal-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div>
+      <button class="drawer-close" type="button" onclick="closeCartDrawer()" aria-label="Cerrar carrito"><span class="material-symbols-outlined">close</span></button>
+      <p class="eyebrow">Tu Compra Programada</p>
+      <h3 id="cartDrawerTitle" style="font-size:24px; margin-top:6px; color:var(--negro-cafe); font-family:var(--font-serif);">Carrito de Mercado</h3>
+      <p style="font-size:13.5px; opacity:0.75; margin-top:4px;">
+        Combo Familiar de 22 productos calibrados para 2 a 3 personas en bolsa ecológica sellada.
+      </p>
+
+      <!-- Cart Item Card -->
+      <div style="background:var(--crema); border:1.5px solid var(--line); border-radius:8px; padding:18px; margin-top:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <span class="cart-item-tag" id="cartPlanBadge">Plan Quincenal</span>
+            <h4 style="margin:8px 0 2px; font-size:16px; font-weight:800; color:var(--negro-cafe);">Combo Familiar Affair (22 ítems)</h4>
+            <p style="margin:0; font-size:12.5px; color:var(--negro-muted);" id="cartPlanUnitDesc">1 combo cada 15 días · 2 entregas al mes</p>
+          </div>
+          <div style="text-align:right;">
+            <b style="font-size:18px; color:var(--negro-cafe); display:block;" id="cartItemPriceDisplay">$200.000</b>
+          </div>
+        </div>
+
+        <!-- Variant Switch inside cart -->
+        <div style="display:flex; gap:14px; margin-top:10px; padding:6px 0;">
+          <label style="font-size:12.5px; font-weight:700; cursor:pointer;"><input type="radio" name="cartVariantRadio" id="radioQuincenal" value="quincenal" checked onchange="updateCartVariant('quincenal')"> Quincenal ($200k)</label>
+          <label style="font-size:12.5px; font-weight:700; cursor:pointer;"><input type="radio" name="cartVariantRadio" id="radioMensual" value="mensual" onchange="updateCartVariant('mensual')"> Mensual ($400k)</label>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);">
+          <span style="font-size:13px; font-weight:700; color:var(--negro-cafe);">Cantidad de combos:</span>
+          <div style="display:inline-flex; align-items:center; gap:10px; background:#fff; border:1.5px solid var(--line); border-radius:4px; padding:4px 8px;">
+            <button type="button" onclick="changeCartQty(-1)" style="font-weight:900; font-size:16px; padding:2px 6px;">−</button>
+            <span id="cartQtyNumber" style="font-weight:800; font-size:14px; min-width:18px; text-align:center;">1</span>
+            <button type="button" onclick="changeCartQty(1)" style="font-weight:900; font-size:16px; padding:2px 6px;">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Delivery Day -->
+      <div style="margin-top:20px; background:#ffffff; border:1.5px solid var(--line); border-radius:8px; padding:16px;">
+        <label for="cartCedulaDigit" style="display:block; font-size:12.5px; font-weight:800; color:var(--negro-cafe); margin-bottom:6px;">
+          Calcula tu fecha de entrega (último dígito de cédula):
+        </label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="cartCedulaDigit" class="form-input" placeholder="Ej. 7" maxlength="2" oninput="calculateCartDelivery(this.value)" style="width:70px; text-align:center; font-weight:800;">
+          <div id="cartDeliveryResult" style="flex:1; display:flex; align-items:center; justify-content:center; background:var(--crema); border-radius:4px; font-size:12.5px; font-weight:700; color:var(--negro-cafe); padding:0 10px;">
+            Digita tu cédula
+          </div>
+        </div>
+      </div>
+
+      <!-- Desglose de 22 productos de la suscripción visible por defecto -->
+      <details class="cart-products-accordion" open>
+        <summary>
+          <span>📦 Productos incluidos en la suscripción (22 ítems)</span>
+          <span style="font-size:11px; opacity:0.7;">(desplegar / ocultar)</span>
+        </summary>
+                <div class="cart-products-list">
+          <div>✓ 1. Arroz Blanco Seleccionado 3.000g</div>
+          <div>✓ 2. Aceite Vegetal Puro 900cc</div>
+          <div>✓ 3. Azúcar Blanco / Morena 1.000g</div>
+          <div>✓ 4. Panela Pastillada 475g</div>
+          <div>✓ 5. Fríjol Bola Roja 500g</div>
+          <div>✓ 6. Lenteja Extra 500g</div>
+          <div>✓ 7. Pasta Spaghetti 500g</div>
+          <div>✓ 8. Atún en Lomitos 1 und</div>
+          <div>✓ 9. Sardinas en Salsa de Tomate 1 und</div>
+          <div>✓ 10. Salsa de Tomate 120g</div>
+          <div>✓ 11. Chocolate Tradicional 250g</div>
+          <div>✓ 12. Café Tostado y Molido 125g</div>
+          <div>✓ 13. Huevos Rojos AA x30 und</div>
+          <div>✓ 14. Galletas de Sal x3 tacos</div>
+          <div>✓ 15. Pan Tajado Familiar 1 paq</div>
+          <div>✓ 16. Leche Entera x6 litros</div>
+          <div>✓ 17. Papel Higiénico x4 rollos</div>
+          <div>✓ 18. Jabón de Tocador 125g x2 und</div>
+          <div>✓ 19. Crema Dental con Flúor 60ml</div>
+          <div>✓ 20. Detergente en Polvo 450g</div>
+          <div>✓ 21. Líquido Blanqueador 450cc</div>
+          <div>✓ 22. Jabón para Loza en Taza 150g</div>
+          <div style="grid-column: 1 / -1; padding-top: 8px; text-align: center; border-top: 1px dashed var(--line); margin-top: 4px;">
+            <a href="combo.html" style="color:var(--rojo-500); font-weight:800; text-decoration:none; font-size:12px;">Ver fotos y especificaciones de los 22 productos ➔</a>
+          </div>
+        </div>
+      </details>
+
+      <!-- Customer Checkout Quick Inputs -->
+      <div style="margin-top:14px;">
+        <div class="form-group" style="margin-top:6px;">
+          <label for="cartCustomerName" style="display:block; font-size:12px; font-weight:700; color:var(--negro-cafe); margin-bottom:4px;">Nombre y Apellido *</label>
+          <input type="text" id="cartCustomerName" class="form-input" placeholder="Ej. Sandra Morales" style="width:100%; padding:9px 12px; border:1.5px solid var(--line); border-radius:4px;" required>
+        </div>
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label for="cartCustomerEmail" style="display:block; font-size:12px; font-weight:700; color:var(--negro-cafe); margin-bottom:4px;">Correo Electrónico *</label>
+            <input type="email" id="cartCustomerEmail" class="form-input" placeholder="tu@correo.com" style="width:100%; padding:9px 12px; border:1.5px solid var(--line); border-radius:4px;" required>
+          </div>
+          <div class="form-group">
+            <label for="cartCustomerPhone" style="display:block; font-size:12px; font-weight:700; color:var(--negro-cafe); margin-bottom:4px;">Teléfono / WhatsApp *</label>
+            <input type="tel" id="cartCustomerPhone" class="form-input" placeholder="312 000 0000" style="width:100%; padding:9px 12px; border:1.5px solid var(--line); border-radius:4px;" required>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:6px;">
+          <label for="cartCustomerAddress" style="display:block; font-size:12px; font-weight:700; color:var(--negro-cafe); margin-bottom:4px;">Dirección Exacta de Entrega *</label>
+          <input type="text" id="cartCustomerAddress" class="form-input" placeholder="Ej. Calle 140 # 11-20 Torre 2 Apto 401" style="width:100%; padding:9px 12px; border:1.5px solid var(--line); border-radius:4px;" required>
+        </div>
+        <div class="form-group" style="margin-top:6px;">
+          <label for="cartCustomerBarrio" style="display:block; font-size:12px; font-weight:700; color:var(--negro-cafe); margin-bottom:4px;">Barrio o Municipio *</label>
+          <input type="text" id="cartCustomerBarrio" class="form-input" placeholder="Ej. Suba Imperial, Bosa, Chía" style="width:100%; padding:9px 12px; border:1.5px solid var(--line); border-radius:4px;" required>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Totals & Checkout Actions -->
+    <div style="border-top:1.5px solid var(--line); padding-top:16px; margin-top:14px;">
+      <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+        <span style="opacity:0.8;">Costo de domicilio:</span>
+        <span style="font-weight:800; color:var(--verde-700);">GRATIS (Bogotá y Sabana)</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; font-size:18px; font-weight:900; color:var(--negro-cafe); margin-bottom:12px;">
+        <span>Total a pagar:</span>
+        <span id="cartFinalTotalDisplay">$200.000</span>
+      </div>
+
+      <button type="button" class="btn btn-subscribe" id="cartSubscribeBtn" onclick="payWithWompi()">
+        <span class="material-symbols-outlined" style="font-size:22px;">autorenew</span>
+        <span id="cartSubscribeBtnText">Suscribirme al Combo Quincenal ($200.000)</span>
+      </button>
+
+      <div class="wompi-trust-strip">
+        <div class="wompi-pill-badge">
+          <span class="material-symbols-outlined" style="font-size:15px; color:#243A19;">lock</span>
+          <span>Pago seguro vía Wompi (Bancolombia)</span>
+        </div>
+        <div class="wompi-methods-list">
+          <span class="w-method">PSE</span>
+          <span class="w-method">Nequi</span>
+          <span class="w-method">Bancolombia</span>
+          <span class="w-method">Visa</span>
+          <span class="w-method">Mastercard</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-wa-secondary" onclick="handleCartCheckout()">
+        <span class="material-symbols-outlined" style="font-size:18px; color:#25D366;">chat</span>
+        <span>O suscribirme y pedir por WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ============ ESTADO DEL CARRITO COMPARTIDO ============
+  var currentPlan = 'quincenal';
+  var cartQty = 1;
+  var PLAN_PRICES = { quincenal: 200000, mensual: 400000 };
+
+  function updateCartVariant(v) {
+    currentPlan = v;
+    var b = document.getElementById('cartPlanBadge');
+    var d = document.getElementById('cartPlanUnitDesc');
+    var rq = document.getElementById('radioQuincenal');
+    var rm = document.getElementById('radioMensual');
+    if (rq && rm) {
+      rq.checked = (v === 'quincenal');
+      rm.checked = (v === 'mensual');
+    }
+    if (v === 'quincenal') {
+      if (b) b.textContent = 'Plan Quincenal';
+      if (d) d.textContent = '1 combo cada 15 días · 2 entregas al mes';
+    } else {
+      if (b) b.textContent = 'Plan Mensual';
+      if (d) d.textContent = '2 entregas al mes en pago unificado';
+    }
+    syncCartUI();
+  }
+
+  function saveCartState() {
+    try {
+      localStorage.setItem('affair_cart_state', JSON.stringify({ plan: currentPlan, qty: cartQty }));
+    } catch(e) {}
+  }
+
+  function loadCartState() {
+    try {
+      var raw = localStorage.getItem('affair_cart_state');
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p.plan && PLAN_PRICES[p.plan]) currentPlan = p.plan;
+        if (p.qty && p.qty > 0) cartQty = p.qty;
+      }
+    } catch(e) {}
+  }
+
+  function formatCOP(val) {
+    return '$' + val.toLocaleString('es-CO');
+  }
+
+  function syncCartUI() {
+    var unitPrice = PLAN_PRICES[currentPlan] || 200000;
+    var total = unitPrice * cartQty;
+    var navCount = document.getElementById('cartNavCount');
+    if (navCount) navCount.textContent = cartQty;
+    var priceDisp = document.getElementById('cartItemPriceDisplay');
+    if (priceDisp) priceDisp.textContent = formatCOP(unitPrice);
+    var qtyDisp = document.getElementById('cartQtyNumber');
+    if (qtyDisp) qtyDisp.textContent = cartQty;
+    var totalDisp = document.getElementById('cartFinalTotalDisplay');
+    if (totalDisp) totalDisp.textContent = formatCOP(total);
+    var subBtnText = document.getElementById('cartSubscribeBtnText');
+    if (subBtnText) {
+      var planLabel = currentPlan === 'mensual' ? 'Mensual' : 'Quincenal';
+      subBtnText.textContent = 'Suscribirme al Combo ' + planLabel + ' (' + formatCOP(total) + ')';
+    }
+    saveCartState();
+  }
+
+  function changeCartQty(delta) {
+    cartQty = Math.max(1, Math.min(10, cartQty + delta));
+    syncCartUI();
+  }
+
+  function openCartDrawer() {
+    var d = document.getElementById('cartDrawer');
+    if (d) { d.classList.add('active'); document.body.style.overflow = 'hidden'; syncCartUI(); }
+  }
+
+  function closeCartDrawer() {
+    var d = document.getElementById('cartDrawer');
+    if (d) { d.classList.remove('active'); document.body.style.overflow = ''; }
+  }
+
+  function handleCartDrawerClick(e) {
+    if (e.target.id === 'cartDrawer') closeCartDrawer();
+  }
+
+  function calculateCartDelivery(val) {
+    var clean = val.trim();
+    var last = clean.length > 0 ? parseInt(clean.slice(-1), 10) : NaN;
+    var pill = document.getElementById('cartDeliveryResult');
+    if (!pill) return;
+    if (isNaN(last)) {
+      pill.textContent = 'Digita tu cédula';
+      pill.style.background = 'var(--crema)';
+      pill.style.color = 'var(--negro-cafe)';
+      return;
+    }
+    var days = (last === 1 || last === 2) ? 'Días 6 y 21' :
+               (last === 3 || last === 4) ? 'Días 7 y 22' :
+               (last === 5 || last === 6) ? 'Días 8 y 23' :
+               (last === 7 || last === 8) ? 'Días 9 y 24' : 'Días 10 y 25';
+    pill.textContent = 'Entrega: ' + days;
+    pill.style.background = 'var(--verde-100)';
+    pill.style.color = 'var(--verde-700)';
+  }
+
+  // ============ PASARELA DE PAGO WOMPI ============
+  var WOMPI_PUBLIC_KEY = window.WOMPI_PUBLIC_KEY || 'pub_test_Q5yDA9xoKdePzhSGeVe9HAeuNuTrKwEH';
+
+  function payWithWompi() {
+    var name = (document.getElementById('cartCustomerName') || {}).value || '';
+    var email = (document.getElementById('cartCustomerEmail') || {}).value || '';
+    var phone = (document.getElementById('cartCustomerPhone') || {}).value || '';
+    var address = (document.getElementById('cartCustomerAddress') || {}).value || '';
+    var barrio = (document.getElementById('cartCustomerBarrio') || {}).value || '';
+    var cedula = (document.getElementById('cartCedulaDigit') || {}).value || '';
+
+    if (!name.trim()) {
+      alert('Por favor escribe tu nombre y apellido para el pedido.');
+      var el = document.getElementById('cartCustomerName'); if (el) el.focus();
+      return;
+    }
+    if (!email.trim() || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+      alert('Por favor ingresa un correo electrónico válido para recibir tu recibo de pago de Wompi.');
+      var el = document.getElementById('cartCustomerEmail'); if (el) el.focus();
+      return;
+    }
+    if (!phone.trim()) {
+      alert('Por favor ingresa un número de teléfono o celular para la entrega.');
+      var el = document.getElementById('cartCustomerPhone'); if (el) el.focus();
+      return;
+    }
+    if (!address.trim()) {
+      alert('Por favor ingresa tu dirección exacta de entrega.');
+      var el = document.getElementById('cartCustomerAddress'); if (el) el.focus();
+      return;
+    }
+    if (!barrio.trim()) {
+      alert('Por favor ingresa tu barrio o municipio en Bogotá o Sabana.');
+      var el = document.getElementById('cartCustomerBarrio'); if (el) el.focus();
+      return;
+    }
+
+    var totalPesos = (PLAN_PRICES[currentPlan] || 200000) * cartQty;
+    var amountInCents = totalPesos * 100;
+    var planPrefix = currentPlan === 'mensual' ? 'MENSUAL' : 'QUIN';
+    var reference = 'AFFAIR-' + planPrefix + '-' + Date.now().toString(36).toUpperCase();
+    var cleanPhone = phone.replace(/[^0-9]/g, '');
+    var fullAddress = address.trim() + ' (' + barrio.trim() + ')';
+
+    if (typeof WidgetCheckout === 'undefined') {
+      alert('Cargando pasarela de Wompi... Si tienes bloqueador de anuncios desactívalo o pide por WhatsApp.');
+      handleCartCheckout();
+      return;
+    }
+
+    var checkout = new WidgetCheckout({
+      currency: 'COP',
+      amountInCents: amountInCents,
+      reference: reference,
+      publicKey: WOMPI_PUBLIC_KEY,
+      redirectUrl: window.location.href,
+      customerData: {
+        email: email.trim(),
+        fullName: name.trim(),
+        phoneNumber: cleanPhone,
+        phoneNumberPrefix: '+57',
+        legalId: cedula.trim() || '12345678',
+        legalIdType: 'CC'
+      },
+      shippingAddress: {
+        addressLine1: fullAddress,
+        city: 'Bogotá',
+        phoneNumber: cleanPhone,
+        region: 'Cundinamarca',
+        country: 'CO'
+      }
+    });
+
+    closeCartDrawer();
+
+    checkout.open(function (result) {
+      var transaction = result.transaction;
+      if (transaction) {
+        if (transaction.status === 'APPROVED') {
+          alert('¡Pago exitoso! Tu pedido Affair Market ha sido confirmado con ID Wompi: ' + transaction.id + '. Recibirás el comprobante en ' + email + ' y te contactaremos para la entrega.');
+        } else if (transaction.status === 'PENDING') {
+          alert('Tu pago está en proceso de validación en Wompi (ID: ' + transaction.id + '). Te notificaremos cuando tu banco confirme.');
+        } else if (transaction.status === 'DECLINED') {
+          alert('La transacción no fue aprobada por tu entidad bancaria. Puedes intentar con otro medio de pago o completar el pedido por WhatsApp.');
+        }
+      }
+    });
+  }
+
+  function handleCartCheckout() {
+    var name = (document.getElementById('cartCustomerName') || {}).value || '';
+    var email = (document.getElementById('cartCustomerEmail') || {}).value || '';
+    var phone = (document.getElementById('cartCustomerPhone') || {}).value || '';
+    var address = (document.getElementById('cartCustomerAddress') || {}).value || '';
+    var barrio = (document.getElementById('cartCustomerBarrio') || {}).value || '';
+    var cedula = (document.getElementById('cartCedulaDigit') || {}).value || '';
+    var total = (PLAN_PRICES[currentPlan] || 200000) * cartQty;
+
+    var lines = [
+      '🛒 *NUEVO PEDIDO DESDE AFFAIR MARKET*',
+      name ? '• *Cliente:* ' + name : '',
+      email ? '• *Email:* ' + email : '',
+      phone ? '• *Teléfono:* ' + phone : '',
+      address ? '• *Dirección:* ' + address : '',
+      barrio ? '• *Barrio / Sector:* ' + barrio : '',
+      '• *Plan:* ' + (currentPlan === 'quincenal' ? 'Plan Quincenal ($200.000)' : 'Plan Mensual ($400.000)'),
+      '• *Cantidad:* ' + cartQty + ' combo(s)',
+      '• *Total:* ' + formatCOP(total),
+      cedula ? '• *Cédula de entrega:* ' + cedula : '',
+      '',
+      'Hola Affair Market, quiero confirmar mi pedido del Combo Familiar.'
+    ].filter(Boolean);
+    window.open('https://wa.me/57?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    closeCartDrawer();
+  }
+
+  // ============ SIMULADOR DE REFERIDOS ============
+  function updateReferralSim(val) {
+    var families = parseInt(val, 10);
+    document.getElementById('refSliderVal').textContent = families + (families === 1 ? ' familia' : ' familias');
+
+    var rate = 3000;
+    var tierName = 'Nivel 1 ($3.000 / combo)';
+    if (families >= 20) {
+      rate = 5000;
+      tierName = 'Nivel 4 ($5.000 / combo)';
+    } else if (families >= 10) {
+      rate = 4500;
+      tierName = 'Nivel 3 ($4.500 / combo)';
+    } else if (families >= 4) {
+      rate = 4000;
+      tierName = 'Nivel 2 ($4.000 / combo)';
+    }
+
+    var quincena = families * rate;
+    var mes = quincena * 2;
+
+    document.getElementById('simTierName').textContent = tierName;
+    document.getElementById('simQuincena').textContent = formatCOP(quincena);
+    document.getElementById('simMes').textContent = formatCOP(mes);
+  }
+
+  // ============ REGISTRO DEDICADO DE AFILIADOS ============
+  var lastRegistrationData = null;
+
+  function submitAffiliateRegistration(e) {
+    e.preventDefault();
+    var name = document.getElementById('afName').value.trim();
+    var cedula = document.getElementById('afCedula').value.trim();
+    var phone = document.getElementById('afPhone').value.trim();
+    var barrio = document.getElementById('afBarrio').value.trim();
+    var method = document.getElementById('afMethod').value;
+    var account = document.getElementById('afAccount').value.trim();
+    var network = document.getElementById('afNetwork').value;
+    var sponsor = document.getElementById('afSponsor').value.trim() || 'Ninguno';
+
+    // Generar slug/código
+    var code = name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8) + cedula.slice(-4);
+    var fullLink = 'https://affair-market.vercel.app/?ref=' + code;
+
+    lastRegistrationData = {
+      name: name,
+      cedula: cedula,
+      phone: phone,
+      barrio: barrio,
+      method: method,
+      account: account,
+      network: network,
+      sponsor: sponsor,
+      code: code,
+      link: fullLink
+    };
+
+    document.getElementById('generatedLink').value = fullLink;
+    var resultBox = document.getElementById('affiliateResult');
+    resultBox.classList.add('active');
+    resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function copyAffiliateLink() {
+    var input = document.getElementById('generatedLink');
+    if (!input) return;
+    input.select();
+    input.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(input.value).then(function() {
+      alert('¡Enlace copiado al portapapeles!');
+    }).catch(function() {
+      alert('Enlace seleccionado, usa Ctrl+C para copiar.');
+    });
+  }
+
+  function sendRegistrationToWhatsApp() {
+    if (!lastRegistrationData) return;
+    var d = lastRegistrationData;
+    var lines = [
+      '🤝 *REGISTRO OFICIAL - PROGRAMA DE REFERIDOS AFFAIR*',
+      '',
+      '• *Nombre:* ' + d.name,
+      '• *Cédula:* ' + d.cedula,
+      '• *WhatsApp:* ' + d.phone,
+      '• *Barrio / Sector:* ' + d.barrio,
+      '• *Medio de pago:* ' + d.method,
+      '• *Cuenta / Celular:* ' + d.account,
+      '• *Red de contacto:* ' + d.network,
+      '• *Recomendado por:* ' + d.sponsor,
+      '• *Código asignado:* ' + d.code,
+      '',
+      'Hola Affair Market, acabo de registrarme como embajador en la web. Por favor activen mi código para el pago de comisiones.'
+    ];
+    window.open('https://wa.me/57?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  }
+
+  function toggleNav(btn) {
+    var header = document.getElementById('siteHeader');
+    if (!header) return;
+    var isOpen = header.classList.toggle('nav-open');
+    if (!btn) btn = document.querySelector('.nav-toggle');
+    if (btn) {
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) icon.textContent = isOpen ? 'close' : 'menu';
+    }
+  }
+  document.querySelectorAll('#navLinks a').forEach(function(a){
+    a.addEventListener('click', function(){
+      var header = document.getElementById('siteHeader');
+      if (header) header.classList.remove('nav-open');
+      var btn = document.querySelector('.nav-toggle');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Abrir menú');
+        var icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) icon.textContent = 'menu';
+      }
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    loadCartState();
+    syncCartUI();
+    updateReferralSim(8);
+  });
+</script>
+</body>
+</html>
